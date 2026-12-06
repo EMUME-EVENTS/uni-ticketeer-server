@@ -46,6 +46,9 @@ const EventSchema = new mongoose.Schema({
         type: Object,
         required: true
     },
+    partners:{
+        type: Array,
+    },
     banner_image_url: {
         type: String,
         required: true
