@@ -5,7 +5,7 @@ const { isEventPast, isStartAtInPresent, isEndAtLaterThanStartAt } = require('..
 
 async function getEvents(req, res){
     try {
-        const events = await getAllEvents();
+        const events = await getAllEvents({status: "published"});
 
         if(!events || events.length === 0) {return res.status(404).json({ message: 'Events not found', data: null });}
 
@@ -50,6 +50,11 @@ async function addEvent(req, res){
 
         if (details.end_date && !isEndAtLaterThanStartAt(details.start_at, details.end_at)) {
             return res.status(400).json({ message: 'Event cannot be set to end earlier than when it starts', data: null });
+        }
+
+        //check validity of partner usernames in partners array
+        if(req.body.partners && req.body.partners.length > 0){
+            //code here should check and ensure that all username for organisers in the array exist
         }
 
         const event = await addOneEvent(details);

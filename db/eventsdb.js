@@ -2,9 +2,9 @@ const logger = require('../logger');
 const Events = require('../models/Events');
 
 //get requests
-async function getAllEvents(){
+async function getAllEvents(filterCondition){
     try{
-        const events = await Events.find();
+        const events = await Events.find(filterCondition);
         return events;
     } catch(err){
         logerror(err.message);
